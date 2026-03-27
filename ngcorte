@@ -1,0 +1,820 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NG CORTE - Barbearia Premium</title>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --neon-green: #39ff14;
+            --dark: #0a0a0a;
+            --darker: #050505;
+            --gray: #1a1a1a;
+            --light: #ffffff;
+            --accent: #00d4ff;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--darker) 0%, var(--dark) 100%);
+            color: var(--light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Animações */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { box-shadow: 0 0 20px rgba(57, 255, 20, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(57, 255, 20, 0.6); }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes glow {
+            0%, 100% { text-shadow: 0 0 10px rgba(57, 255, 20, 0.5); }
+            50% { text-shadow: 0 0 20px rgba(57, 255, 20, 0.8), 0 0 30px rgba(57, 255, 20, 0.4); }
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+        }
+
+        /* Background Pattern */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+            background-image: repeating-linear-gradient(45deg, var(--neon-green) 0px, var(--neon-green) 1px, transparent 1px, transparent 11px),
+                              repeating-linear-gradient(-45deg, var(--neon-green) 0px, var(--neon-green) 1px, transparent 1px, transparent 11px);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 40px 0;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .logo-text {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 4rem;
+            letter-spacing: 8px;
+            color: var(--light);
+            position: relative;
+            z-index: 2;
+            animation: glow 3s infinite;
+        }
+
+        .logo-text span {
+            color: var(--neon-green);
+            display: inline-block;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-text span:nth-child(2) { animation-delay: 0.1s; }
+        .logo-text span:nth-child(3) { animation-delay: 0.2s; }
+
+        .tagline {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #666;
+            margin-top: 10px;
+        }
+
+        .tagline::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 2px;
+            background: var(--neon-green);
+            margin: 15px auto;
+            box-shadow: 0 0 10px var(--neon-green);
+        }
+
+        /* Profile Image */
+        .profile-section {
+            text-align: center;
+            margin: 30px 0;
+            animation: slideIn 0.8s ease-out 0.2s both;
+        }
+
+        .profile-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 3px solid var(--neon-green);
+            object-fit: cover;
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .profile-img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(57, 255, 20, 0.5);
+        }
+
+        .profile-ring {
+            position: absolute;
+            width: 180px;
+            height: 180px;
+            border: 2px dashed var(--neon-green);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: spin 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes spin {
+            from { transform: translate(-50%, -50%) rotate(0deg); }
+            to { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* CTA Button */
+        .cta-container {
+            margin: 40px 0;
+            animation: slideIn 0.8s ease-out 0.4s both;
+        }
+
+        .cta-main {
+            width: 100%;
+            padding: 20px;
+            background: transparent;
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s;
+            border-radius: 5px;
+            animation: pulse 2s infinite;
+        }
+
+        .cta-main::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-green);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .cta-main:hover::before {
+            left: 0;
+        }
+
+        .cta-main:hover {
+            color: var(--dark);
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.6);
+        }
+
+        /* Contact Cards */
+        .contacts {
+            display: grid;
+            gap: 15px;
+            margin: 30px 0;
+            animation: slideIn 0.8s ease-out 0.6s both;
+        }
+
+        .contact-card {
+            background: rgba(26, 26, 26, 0.8);
+            border: 1px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            text-decoration: none;
+            color: var(--light);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .contact-card::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 0;
+            background: var(--neon-green);
+            transition: width 0.3s ease;
+            z-index: 0;
+        }
+
+        .contact-card:hover::before {
+            width: 4px;
+        }
+
+        .contact-card:hover {
+            transform: translateX(10px);
+            border-color: var(--neon-green);
+            box-shadow: 0 5px 20px rgba(57, 255, 20, 0.2);
+        }
+
+        .icon {
+            width: 55px;
+            height: 55px;
+            background: rgba(57, 255, 20, 0.1);
+            border: 1px solid rgba(57, 255, 20, 0.3);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            flex-shrink: 0;
+            z-index: 1;
+            transition: all 0.3s;
+        }
+
+        .contact-card:hover .icon {
+            background: var(--neon-green);
+            transform: scale(1.1);
+        }
+
+        .contact-info {
+            z-index: 1;
+        }
+
+        .contact-info h3 {
+            font-size: 0.85rem;
+            color: var(--neon-green);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .contact-info p {
+            font-size: 0.9rem;
+            color: #aaa;
+            font-weight: 300;
+        }
+
+        /* Services Section */
+        .services {
+            margin: 40px 0;
+            animation: slideIn 0.8s ease-out 0.8s both;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 4px;
+            text-align: center;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .section-title::before,
+        .section-title::after {
+            content: '✦';
+            color: var(--neon-green);
+            margin: 0 15px;
+            font-size: 1.2rem;
+        }
+
+        .service-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .service-item {
+            background: linear-gradient(135deg, rgba(26,26,26,0.9) 0%, rgba(10,10,10,0.9) 100%);
+            border: 1px solid #222;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-item::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: var(--neon-green);
+            transform: scaleY(0);
+            transition: transform 0.3s;
+        }
+
+        .service-item:hover::after {
+            transform: scaleY(1);
+        }
+
+        .service-item:hover {
+            transform: translateX(5px);
+            border-color: rgba(57, 255, 20, 0.3);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .service-name {
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 1px;
+        }
+
+        .service-price {
+            color: var(--neon-green);
+            font-weight: 700;
+            font-size: 1.2rem;
+            font-family: 'Bebas Neue', sans-serif;
+            letter-spacing: 2px;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            overflow-y: auto;
+            backdrop-filter: blur(20px);
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #111 0%, #0a0a0a 100%);
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 40px 30px;
+            border: 1px solid #333;
+            border-radius: 15px;
+            position: relative;
+            animation: slideIn 0.4s ease;
+            box-shadow: 0 0 50px rgba(57, 255, 20, 0.1);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: 1px solid #333;
+            color: var(--neon-green);
+            font-size: 1.2rem;
+            cursor: pointer;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            background: rgba(57, 255, 20, 0.1);
+            border-color: var(--neon-green);
+            transform: rotate(90deg);
+        }
+
+        .modal-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 30px;
+            letter-spacing: 3px;
+        }
+
+        .modal-title span {
+            color: var(--neon-green);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--neon-green);
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid #333;
+            border-radius: 8px;
+            color: var(--light);
+            font-family: 'Montserrat', sans-serif;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--neon-green);
+            box-shadow: 0 0 15px rgba(57, 255, 20, 0.2);
+            background: rgba(57, 255, 20, 0.05);
+        }
+
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .time-slot {
+            padding: 12px 5px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid #333;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .time-slot:hover {
+            border-color: var(--neon-green);
+            color: var(--neon-green);
+            transform: translateY(-2px);
+        }
+
+        .time-slot.selected {
+            background: var(--neon-green);
+            color: var(--dark);
+            border-color: var(--neon-green);
+            font-weight: 700;
+            box-shadow: 0 0 20px rgba(57, 255, 20, 0.4);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 18px;
+            background: transparent;
+            border: 2px solid var(--neon-green);
+            color: var(--neon-green);
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.3rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.3s;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--neon-green);
+            transition: left 0.3s;
+            z-index: -1;
+        }
+
+        .submit-btn:hover::before {
+            left: 0;
+        }
+
+        .submit-btn:hover {
+            color: var(--dark);
+            box-shadow: 0 0 30px rgba(57, 255, 20, 0.4);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0 20px;
+            border-top: 1px solid #222;
+            margin-top: 40px;
+            animation: slideIn 0.8s ease-out 1s both;
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+        }
+
+        .footer-logo span {
+            color: var(--neon-green);
+        }
+
+        .footer p {
+            color: #555;
+            font-size: 0.75rem;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 3rem;
+                letter-spacing: 5px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .modal-content {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--dark);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #333;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--neon-green);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-pattern"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo-container">
+                <h1 class="logo-text">
+                    <span>N</span><span>G</span> CORTE
+                </h1>
+            </div>
+            <p class="tagline">Estilo & Precisão</p>
+        </div>
+
+        <!-- Profile -->
+        <div class="profile-section">
+            <div style="position: relative; display: inline-block;">
+                <div class="profile-ring"></div>
+                <img src="https://kimi-web-img.moonshot.cn/img/st.depositphotos.com/821ed4fc2e257eba60323cf546df11af80b8f4c5.jpg" alt="NG Corte" class="profile-img">
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-container">
+            <button class="cta-main" onclick="openModal()">
+                Agendar Horário →
+            </button>
+        </div>
+
+        <!-- Contacts -->
+        <div class="contacts">
+            <a href="https://instagram.com/ngcorte" target="_blank" class="contact-card">
+                <div class="icon">📷</div>
+                <div class="contact-info">
+                    <h3>Instagram</h3>
+                    <p>@ngcorte</p>
+                </div>
+            </a>
+
+            <a href="https://wa.me/5511999999999" target="_blank" class="contact-card">
+                <div class="icon">💬</div>
+                <div class="contact-info">
+                    <h3>WhatsApp</h3>
+                    <p>(11) 99999-9999</p>
+                </div>
+            </a>
+
+            <a href="mailto:contato@ngcorte.com" class="contact-card">
+                <div class="icon">✉️</div>
+                <div class="contact-info">
+                    <h3>E-mail</h3>
+                    <p>contato@ngcorte.com</p>
+                </div>
+            </a>
+        </div>
+
+        <!-- Services -->
+        <div class="services">
+            <h2 class="section-title">SERVIÇOS</h2>
+            <div class="service-grid">
+                <div class="service-item">
+                    <span class="service-name">💈 Corte Degradê</span>
+                    <span class="service-price">R$ 40</span>
+                </div>
+                <div class="service-item">
+                    <span class="service-name">🧔 Barba Completa</span>
+                    <span class="service-price">R$ 30</span>
+                </div>
+                <div class="service-item">
+                    <span class="service-name">⚡ Corte + Barba</span>
+                    <span class="service-price">R$ 65</span>
+                </div>
+                <div class="service-item">
+                    <span class="service-name">✨ Platinado/Coloração</span>
+                    <span class="service-price">R$ 80</span>
+                </div>
+                <div class="service-item">
+                    <span class="service-name">🎯 Design de Sobrancelha</span>
+                    <span class="service-price">R$ 20</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-logo">NG <span>CORTE</span></div>
+            <p>© 2024 - Todos os direitos reservados</p>
+            <p style="margin-top: 5px;">💈 Corte com atitude 💈</p>
+        </div>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal()">✕</button>
+            
+            <h2 class="modal-title">AGENDAR <span>HORÁRIO</span></h2>
+
+            <form id="bookingForm" onsubmit="handleSubmit(event)">
+                <div class="form-group">
+                    <label>Nome Completo</label>
+                    <input type="text" required placeholder="Digite seu nome">
+                </div>
+
+                <div class="form-group">
+                    <label>WhatsApp</label>
+                    <input type="tel" required placeholder="(11) 99999-9999">
+                </div>
+
+                <div class="form-group">
+                    <label>Serviço Desejado</label>
+                    <select required>
+                        <option value="">Selecione...</option>
+                        <option value="degrade">Corte Degradê - R$40</option>
+                        <option value="barba">Barba Completa - R$30</option>
+                        <option value="combo">Corte + Barba - R$65</option>
+                        <option value="platinado">Platinado/Coloração - R$80</option>
+                        <option value="sobrancelha">Design Sobrancelha - R$20</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Data</label>
+                    <input type="date" required id="dateInput">
+                </div>
+
+                <div class="form-group">
+                    <label>Horário Disponível</label>
+                    <div class="time-slots">
+                        <div class="time-slot" onclick="selectTime(this)">09:00</div>
+                        <div class="time-slot" onclick="selectTime(this)">10:00</div>
+                        <div class="time-slot" onclick="selectTime(this)">11:00</div>
+                        <div class="time-slot" onclick="selectTime(this)">13:00</div>
+                        <div class="time-slot" onclick="selectTime(this)">14:00</div>
+                        <div class="time-slot" onclick="selectTime(this)">15:00</div>
+                        <div class="time-slot" onclick="selectTime(this)">16:00</div>
+                        <div class="time-slot" onclick="selectTime(this)">17:00</div>
+                        <div class="time-slot" onclick="selectTime(this)">18:00</div>
+                    </div>
+                    <input type="hidden" id="selectedTime" required>
+                </div>
+
+                <button type="submit" class="submit-btn">
+                    Confirmar Agendamento
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Configurar data mínima
+        const today = new Date().toISOString().split('T')[0];
+        document.getElementById('dateInput').min = today;
+
+        function openModal() {
+            document.getElementById('bookingModal').style.display = 'block';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+
+        function selectTime(element) {
+            document.querySelectorAll('.time-slot').forEach(slot => {
+                slot.classList.remove('selected');
+            });
+            element.classList.add('selected');
+            document.getElementById('selectedTime').value = element.textContent;
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            
+            const time = document.getElementById('selectedTime').value;
+            
+            if (!time) {
+                alert('Por favor, selecione um horário!');
+                return;
+            }
+
+            const btn = e.target.querySelector('.submit-btn');
+            const originalText = btn.textContent;
+            btn.textContent = 'CONFIRMANDO...';
+            btn.disabled = true;
+
+            setTimeout(() => {
+                alert('✅ Agendamento realizado com sucesso!\n\nEntraremos em contato pelo WhatsApp para confirmar seu horário.\n\nObrigado por escolher NG Corte! 💈');
+                closeModal();
+                e.target.reset();
+                document.querySelectorAll('.time-slot').forEach(slot => {
+                    slot.classList.remove('selected');
+                });
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }, 1500);
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('bookingModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+
+</body>
+</html>
